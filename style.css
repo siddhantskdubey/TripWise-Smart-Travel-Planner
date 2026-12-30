@@ -297,7 +297,7 @@ dd {
 }
 
 #banner {
-  min-height: 360px;
+  min-height: 600px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -314,7 +314,7 @@ dd {
 }
 
 #banner p {
-  max-width: 65ch;
+  max-width: 70ch;
 }
 
 .panels,
