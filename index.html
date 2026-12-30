@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TripWise — Smart Travel Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6M18 2v5h-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </svg>
+  <aside id="sidebar">
+    <h1><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> TripWise</h1>
+    <nav>
+      <button data-view="dashboard" class="active"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> Dashboard</button>
+      <button data-view="itinerary"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Itinerary</button>
+      <button data-view="trips"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Saved trips</button>
+      <button id="searchNav"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Search destinations</button>
+      <button data-view="compare"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg> Compare destinations</button>
+      <button data-view="favourites"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Favourites</button>
+      <button data-view="currency"><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg> Currency</button>
+      <button data-view="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Settings</button>
+    </nav>
+  </aside>
+
+  <header>
+    <button id="menuBtn" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="search">
+      <label for="searchInput" class="hidden">Search destination</label>
+      <input id="searchInput" type="search" placeholder="Where do you want to go?" autocomplete="off">
+      <ul id="results"></ul>
+    </div>
+    <button id="refreshBtn"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Refresh</button>
+  </header>
+
+  <main>
+    <section id="dashboard" class="view">
+      <div class="welcome">
+        <h2>Plan your next trip</h2>
+        <p>Check the weather, build an itinerary and keep your budget on track.</p>
+        <div id="quickCities">
+          <button>Jaipur</button><button>Raipur</button><button>Amarkantak</button><button>Bengaluru</button><button>Shimla</button>
+        </div>
+      </div>
+      <dl id="stats"></dl>
+      <p id="status" role="status">Search for a city to begin.</p>
+      <button id="retryBtn" hidden>Try again</button>
+      <div id="destination" hidden>
+        <div id="banner">
+          <h2 id="cityName"></h2>
+          <p id="description"></p>
+          <p id="localTime"></p>
+        </div>
+        <button id="newTripBtn" class="primary">Plan a trip here</button>
+        <button id="favBtn"></button>
+        <div class="panels">
+          <div class="card"><h3>Weather now</h3><dl id="weather"></dl></div>
+          <div class="card"><h3>About this place</h3><dl id="facts"></dl></div>
+        </div>
+        <h3>Next seven days</h3>
+        <div id="forecast"></div>
+      </div>
+    </section>
+
+    <section id="itinerary" class="view" hidden>
+      <h2 id="tripTitle">Itinerary</h2>
+      <p id="noTrip">Open or create a trip first.</p>
+      <div id="tripContent">
+        <p id="tripNotes"></p>
+        <div id="budget"></div>
+        <label>Category <select id="categoryFilter"><option value="">All</option></select></label>
+        <label>Date <input id="dateFilter" type="date"></label>
+        <button id="addActivityBtn" class="primary">Add activity</button>
+        <ul id="activities"></ul>
+      </div>
+    </section>
+
+    <section id="trips" class="view" hidden>
+      <h2>Saved trips</h2>
+      <ul id="tripList"></ul>
+    </section>
+
+    <section id="compare" class="view" hidden>
+      <h2>Compare destinations</h2>
+      <form id="compareForm">
+        <label>First city <input name="first" required minlength="2"></label>
+        <label>Second city <input name="second" required minlength="2"></label>
+        <button class="primary">Compare</button>
+      </form>
+      <div class="columns"><div id="compareFirst"></div><div id="compareSecond"></div></div>
+    </section>
+
+    <section id="favourites" class="view" hidden>
+      <h2>Favourites</h2>
+      <ul id="favList"></ul>
+    </section>
+
+    <section id="currency" class="view" hidden>
+      <h2>Currency converter</h2>
+      <form id="currencyForm">
+        <label>Amount <input name="amount" type="number" min="0.01" step="any" required></label>
+        <label>From <select name="from"><option>INR</option></select></label>
+        <label>To <select name="to"><option>USD</option></select></label>
+        <button type="button" id="swapBtn">Swap</button>
+        <button class="primary">Convert</button>
+      </form>
+      <p id="conversion" role="status"></p>
+    </section>
+
+    <section id="settings" class="view" hidden>
+      <h2>Settings</h2>
+      <p>Remove all trips, favourites and preferences from this browser.</p>
+      <button id="clearBtn">Clear all data</button>
+    </section>
+  </main>
+
+  <dialog id="tripDialog">
+    <form id="tripForm">
+      <h2>New trip</h2>
+      <label>Trip name <input name="name" required></label>
+      <label>Destination <select name="place" required></select></label>
+      <label>Start date <input name="start" type="date" required></label>
+      <label>End date <input name="end" type="date" required></label>
+      <label>Budget (₹) <input name="budget" type="number" min="1" required></label>
+      <label>Notes <textarea name="notes"></textarea></label>
+      <p class="error"></p>
+      <button class="primary">Save trip</button>
+      <button type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="activityDialog">
+    <form id="activityForm">
+      <h2>Activity</h2>
+      <label>Title <input name="title" required></label>
+      <label>Date <input name="date" type="date" required></label>
+      <label>Start time <input name="start" type="time" required></label>
+      <label>End time <input name="end" type="time" required></label>
+      <label>Location <input name="location" required></label>
+      <label>Category
+        <select name="category">
+          <option>Sightseeing</option><option>Food</option><option>Shopping</option>
+          <option>Adventure</option><option>Transport</option><option>Hotel</option><option>Other</option>
+        </select>
+      </label>
+      <label>Estimated cost (₹) <input name="cost" type="number" min="0" value="0" required></label>
+      <label>Notes <textarea name="notes"></textarea></label>
+      <p class="error"></p>
+      <button class="primary">Save activity</button>
+      <button type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap');
+
+:root {
+  --primary: #34495E;
+  --accent: #78A9C7;
+  --accent-hover: #8FBBD6;
+  --light: #DCEAF1;
+
+  --page: #F5F0E7;
+  --card: #FFFFFF;
+  --white: #FFFFFF;
+
+  --text: #292522;
+  --head: #34495E;
+  --muted: #8A8178;
+  --label: #655E57;
+
+  --border: #E6DED2;
+  --btn-text: #1F2D3A;
+
+  --shadow: 0 2px 10px rgba(41, 37, 34, .07);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--page);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+::placeholder {
+  color: var(--muted);
+}
+
+#sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 240px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 24px 14px;
+  z-index: 5;
+  overflow-y: auto;
+}
+
+#sidebar h1 {
+  color: var(--text);
+  font-size: 1.4rem;
+  margin: 0 10px 28px;
+}
+
+#sidebar button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: 0;
+  margin-bottom: 6px;
+  font-size: .92rem;
+}
+
+#sidebar button.active {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+#sidebar h1 .icon {
+  color: var(--accent);
+}
+
+header {
+  margin-left: 240px;
+  padding: 14px 32px;
+  display: flex;
+  gap: 10px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+main {
+  margin-left: 240px;
+  padding: 28px 32px;
+}
+
+.view {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#menuBtn {
+  display: none;
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  margin-right: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#menuBtn .icon {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 15px;
+  background: var(--card);
+  color: var(--text);
+}
+
+button {
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+button:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+label:not(.hidden) {
+  display: block;
+  margin-bottom: 10px;
+  font-size: .9rem;
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  margin-right: auto;
+  max-width: 520px;
+}
+
+.search input {
+  width: 100%;
+  border-radius: 30px;
+  background: var(--page);
+}
+
+.hidden {
+  position: absolute;
+  left: -9999px;
+}
+
+#results {
+  position: absolute;
+  width: 100%;
+  z-index: 4;
+  background: var(--card);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#results button {
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 24px 0 12px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.welcome {
+  background: var(--light);
+  border-radius: 18px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
+}
+
+.welcome h2 {
+  margin-bottom: 4px;
+}
+
+#quickCities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card,
+#budget,
+#stats > div,
+#forecast > div,
+#activities li,
+#tripList li,
+#favList li,
+#compareForm,
+#currencyForm,
+#settings button,
+.columns > div:not(:empty) {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.card,
+#budget,
+.columns > div:not(:empty) {
+  padding: 20px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+dt {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#stats {
+  margin-bottom: 18px;
+}
+
+#stats > div {
+  padding: 14px 18px;
+  border-top: 3px solid var(--accent);
+}
+
+#stats dd {
+  font-size: 1.5rem;
+}
+
+#weather > div,
+#facts > div,
+#budget dl > div,
+.columns dl > div {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+#banner {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  color: var(--white);
+  background: var(--primary) center / cover;
+}
+
+#banner h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 0;
+}
+
+#banner p {
+  max-width: 65ch;
+}
+
+.panels,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+#forecast {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+}
+
+#forecast > div {
+  flex: 1 0 120px;
+  padding: 14px;
+  text-align: center;
+  font-size: .88rem;
+  transition: transform .2s;
+}
+
+#forecast > div:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+#activities li,
+#tripList li,
+#favList li {
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+#activities li {
+  border-left: 5px solid var(--accent);
+}
+
+li button {
+  margin: 8px 6px 0 0;
+}
+
+#budget {
+  margin: 14px 0;
+}
+
+#categoryFilter,
+#dateFilter {
+  margin-left: 6px;
+}
+
+#addActivityBtn {
+  margin-bottom: 14px;
+}
+
+progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.error,
+.warning {
+  color: #B42318;
+}
+
+#compareForm,
+#currencyForm {
+  max-width: 480px;
+  padding: 22px;
+}
+
+#compareForm input,
+#currencyForm input,
+#currencyForm select {
+  display: block;
+  width: 100%;
+}
+
+#conversion:not(:empty) {
+  max-width: 480px;
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--light);
+  border-radius: 12px;
+}
+
+#settings p {
+  margin-bottom: 12px;
+}
+
+dialog {
+  margin: auto;
+  width: min(440px, 92vw);
+  max-height: 90vh;
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+  background: var(--card);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgba(17, 17, 17, .65);
+}
+
+dialog input,
+dialog select,
+dialog textarea {
+  display: block;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .panels,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #sidebar {
+    transform: translateX(-100%);
+    transition: transform .2s;
+    top: 70px;
+  }
+
+  #sidebar.open {
+    transform: none;
+  }
+
+  header,
+  main {
+    margin-left: 0;
+    padding: 14px;
+  }
+
+  header {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    flex-basis: 70%;
+    min-width: 0;
+  }
+
+  #menuBtn {
+    display: block;
+  }
+
+  #banner {
+    min-height: 280px;
+    padding: 18px;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: Poppins, sans-serif;
+  line-height: 1.3;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+button {
+  font-weight: 500;
+}
+
+#sidebar button:hover {
+  background: var(--light);
+}
+
+#sidebar button.active {
+  background: var(--accent);
+  color: var(--white);
+  box-shadow: none;
+}
+
+.card,
+#budget,
+#stats > div,
+#forecast > div,
+#activities li,
+#tripList li,
+#favList li,
+#compareForm,
+#currencyForm,
+.columns > div:not(:empty) {
+  box-shadow: var(--shadow);
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  color: var(--head);
+}
+
+h3 {
+  font-weight: 600;
+  color: var(--head);
+}
+
+dt {
+  color: var(--label);
+}
+
+#sidebar {
+  background: var(--primary);
+  border-right: 0;
+}
+
+#sidebar h1,
+#sidebar button {
+  color: #FFFFFF;
+}
+
+#sidebar button:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+#sidebar button.active,
+.primary,
+.primary:hover {
+  color: var(--btn-text);
+  font-weight: 600;
+}
+
+#sidebar button.active {
+  background: var(--accent);
+}
+
+#banner h2 {
+  color: #FFFFFF;
+}
